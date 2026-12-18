@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Convite de Casamento — Fernanda &amp; Gustavo</title>
+
+  <!-- Open Graph (WhatsApp / Redes Sociais) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Fernanda &amp; Gustavo — Convite de Casamento" />
+  <meta property="og:description" content="Com a bênção de Deus e de suas famílias, convidam para o seu casamento. 19 de Abril de 2027 às 20:00. Confirme sua presença!" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --oliva: #4f5d42;
+      --oliva-escuro: #3a4530;
+      --branco: #ffffff;
+      --offwhite: #f5f7f3;
+      --texto: #2a3123;
+      --texto-suave: #5f6b54;
+      --borda-input: #cfd6c7;
+      --erro: #b43c3c;
+      --sucesso-bg: #e7f0df;
+      --sucesso-txt: #2c431f;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--offwhite);
+      color: var(--texto);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    /* Layout Principal: Mobile-first (< 900px) */
+    .page-wrapper {
+      display: grid;
+      grid-template-columns: 1fr;
+      width: 100%;
+      min-height: 100vh;
+    }
+
+    /* Cartão do Convite (Esquerda no Desktop / Tela Cheia no Mobile) */
+    .invite-section {
+      background: linear-gradient(160deg, var(--oliva) 0%, var(--oliva-escuro) 100%);
+      color: var(--branco);
+      min-height: 100vh;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* Moldura interna dupla fina semitransparente */
+    .invite-card {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      padding: 44px 26px 36px;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .invite-card::before {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      pointer-events: none;
+    }
+
+    /* Ramos de oliveira SVG nos cantos superiores */
+    .olive-corner {
+      position: absolute;
+      top: 14px;
+      width: 66px;
+      height: 66px;
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    .olive-left {
+      left: 14px;
+    }
+
+    .olive-right {
+      right: 14px;
+      transform: scaleX(-1);
+    }
+
+    .blessing {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, 0.92);
+      margin-bottom: 14px;
+      padding: 0 24px;
+    }
+
+    .couple-names {
+      font-family: 'Alex Brush', cursive;
+      font-size: clamp(2.8rem, 8vw, 3.8rem);
+      font-weight: 400;
+      line-height: 1.1;
+      color: var(--branco);
+      margin-bottom: 10px;
+    }
+
+    .invite-call {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 24px;
+    }
+
+    /* Bloco Central Data e Hora */
+    .datetime-grid {
+      display: grid;
+      grid-template-columns: 1fr 1px 1fr;
+      align-items: center;
+      gap: 12px;
+      margin: 0 auto 24px;
+      max-width: 360px;
+    }
+
+    .datetime-divider {
+      width: 1px;
+      height: 54px;
+      background-color: rgba(255, 255, 255, 0.55);
+    }
+
+    .dt-primary {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .dt-secondary {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      letter-spacing: 0.12em;
+      color: rgba(255, 255, 255, 0.9);
+      margin-top: 2px;
+    }
+
+    /* Bloco de Endereço */
+    .venue-block {
+      border-top: 1px solid rgba(255, 255, 255, 0.28);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 18px 10px;
+      margin-bottom: 20px;
+    }
+
+    .venue-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .venue-address {
+      font-size: 0.84rem;
+      color: rgba(255, 255, 255, 0.88);
+      margin-bottom: 14px;
+    }
+
+    .btn-maps {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 0 22px;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      border-radius: 999px;
+      color: var(--branco);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-maps:hover {
+      background-color: var(--branco);
+      color: var(--oliva-escuro);
+    }
+
+    /* Contagem Regressiva */
+    .countdown-wrap {
+      margin: 0 auto 22px;
+      max-width: 380px;
+    }
+
+    .countdown-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 8px;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .countdown-item {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 8px;
+      padding: 8px 4px;
+    }
+
+    .countdown-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .countdown-unit {
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    /* Ações Interativas do Convite */
+    .invite-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .btn-action-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 16px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      border-radius: 999px;
+      color: var(--branco);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-action-outline:hover {
+      background: var(--branco);
+      color: var(--oliva-escuro);
+      transform: translateY(-1px);
+    }
+
+    /* Modal de Presentes / Pix */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 36, 24, 0.68);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-card {
+      background: var(--branco);
+      color: var(--texto);
+      width: 100%;
+      max-width: 460px;
+      border-radius: 14px;
+      padding: 28px 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--borda-input);
+      background: var(--offwhite);
+      color: var(--oliva-escuro);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--oliva-escuro);
+      margin-bottom: 6px;
+      padding-right: 32px;
+    }
+
+    .modal-desc {
+      font-size: 0.86rem;
+      color: var(--texto-suave);
+      margin-bottom: 18px;
+    }
+
+    .gift-list {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .gift-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      border: 1px solid #e2e7dc;
+      border-radius: 10px;
+      background: var(--offwhite);
+    }
+
+    .gift-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--oliva-escuro);
+    }
+
+    .gift-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--oliva);
+    }
+
+    .pix-box {
+      background: #f1f5ec;
+      border: 1px dashed var(--oliva);
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .pix-key {
+      font-family: monospace;
+      font-size: 0.95rem;
+      color: var(--oliva-escuro);
+      word-break: break-all;
+      margin: 6px 0 12px;
+      font-weight: 600;
+    }
+
+    .btn-copy-pix {
+      min-height: 44px;
+      padding: 0 20px;
+      background: var(--oliva);
+      color: var(--branco);
+      border: none;
+      border-radius: 8px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+    }
+
+    .btn-copy-pix:hover {
+      background: var(--oliva-escuro);
+    }
+
+    /* Cards sutis de informações adicionais */
+    .info-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .info-pill {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 8px;
+      padding: 10px 8px;
+    }
+
+    .info-pill-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: rgba(255, 255, 255, 0.78);
+      margin-bottom: 2px;
+    }
+
+    .info-pill-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    /* Rodapé do convite */
+    .invite-footer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .olive-bottom {
+      width: 44px;
+      height: 24px;
+      opacity: 0.85;
+    }
+
+    .rsvp-deadline {
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .btn-scroll-rsvp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      margin-top: 14px;
+      padding: 0 24px;
+      background-color: var(--branco);
+      color: var(--oliva-escuro);
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Painel do Formulário RSVP */
+    .rsvp-section {
+      background-color: var(--offwhite);
+      padding: 36px 20px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .rsvp-card {
+      width: 100%;
+      max-width: 500px;
+      background-color: var(--branco);
+      border-radius: 14px;
+      padding: 32px 24px;
+      box-shadow: 0 10px 30px rgba(58, 69, 48, 0.08);
+      border: 1px solid #e2e7dc;
+    }
+
+    .rsvp-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--oliva-escuro);
+      margin-bottom: 4px;
+    }
+
+    .rsvp-subtitle {
+      font-size: 0.88rem;
+      color: var(--texto-suave);
+      margin-bottom: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--oliva-escuro);
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    select,
+    textarea {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 16px; /* Evita zoom automático no iOS/Safari */
+      color: var(--texto);
+      background-color: var(--branco);
+      border: 1px solid var(--borda-input);
+      border-radius: 8px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--oliva);
+      box-shadow: 0 0 0 3px rgba(79, 93, 66, 0.14);
+    }
+
+    .radio-group {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .radio-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 46px;
+      padding: 10px 14px;
+      border: 1px solid var(--borda-input);
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 500;
+      margin-bottom: 0;
+    }
+
+    .radio-option input[type="radio"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--oliva);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .companions-names {
+      display: grid;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      min-height: 48px;
+      background-color: var(--oliva);
+      color: var(--branco);
+      border: none;
+      border-radius: 8px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+      margin-top: 6px;
+    }
+
+    .btn-submit:hover {
+      background-color: var(--oliva-escuro);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    .feedback {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .feedback.sucesso {
+      background-color: var(--sucesso-bg);
+      color: var(--sucesso-txt);
+      border: 1px solid #c5d9b4;
+    }
+
+    .feedback.erro {
+      background-color: #fbeaea;
+      color: var(--erro);
+      border: 1px solid #ecc6c6;
+    }
+
+    /* Desktop (>= 900px): Layout vertical com scroll (convite em cima, formulário embaixo) */
+    @media (min-width: 900px) {
+      .page-wrapper {
+        grid-template-columns: 1fr;
+        width: 100%;
+      }
+
+      .invite-section {
+        min-height: 100vh;
+        padding: 40px 24px;
+      }
+
+      .invite-card {
+        max-width: 620px;
+      }
+
+      .rsvp-section {
+        min-height: 100vh;
+        padding: 56px 24px;
+        background-color: var(--offwhite);
+      }
+
+      .rsvp-card {
+        max-width: 580px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-wrapper">
+    <!-- COLUNA ESQUERDA: CARTÃO DO CONVITE -->
+    <section class="invite-section" aria-label="Convite de Casamento">
+      <div class="invite-card">
+        <!-- Ramo Superior Esquerdo -->
+        <svg class="olive-corner olive-left" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M10 68C18 44 36 24 66 12" stroke="white" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M22 46C14 42 12 34 16 28C22 30 25 38 22 46Z" stroke="white" stroke-width="1.1"/>
+          <path d="M35 33C29 25 31 17 38 14C42 19 41 27 35 33Z" stroke="white" stroke-width="1.1"/>
+          <path d="M28 50C35 53 43 50 47 43C40 40 32 43 28 50Z" stroke="white" stroke-width="1.1"/>
+          <path d="M44 34C51 36 58 32 61 25C54 23 47 27 44 34Z" stroke="white" stroke-width="1.1"/>
+        </svg>
+
+        <!-- Ramo Superior Direito -->
+        <svg class="olive-corner olive-right" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M10 68C18 44 36 24 66 12" stroke="white" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M22 46C14 42 12 34 16 28C22 30 25 38 22 46Z" stroke="white" stroke-width="1.1"/>
+          <path d="M35 33C29 25 31 17 38 14C42 19 41 27 35 33Z" stroke="white" stroke-width="1.1"/>
+          <path d="M28 50C35 53 43 50 47 43C40 40 32 43 28 50Z" stroke="white" stroke-width="1.1"/>
+          <path d="M44 34C51 36 58 32 61 25C54 23 47 27 44 34Z" stroke="white" stroke-width="1.1"/>
+        </svg>
+
+        <p class="blessing">Com a bênção de Deus e de suas famílias</p>
+
+        <h1 class="couple-names">Fernanda &amp; Gustavo</h1>
+
+        <p class="invite-call">Convidam para o seu casamento</p>
+
+        <div class="datetime-grid">
+          <div>
+            <div class="dt-primary">19 ABRIL</div>
+            <div class="dt-secondary">2027</div>
+          </div>
+          <div class="datetime-divider" aria-hidden="true"></div>
+          <div>
+            <div class="dt-primary">SÁBADO</div>
+            <div class="dt-secondary">ÀS 20:00</div>
+          </div>
+        </div>
+
+        <div class="venue-block">
+          <div class="venue-name">Espaço Jardim das Oliveiras</div>
+          <div class="venue-address">Av. das Palmeiras, 1250 — Jardim Botânico, São Paulo/SP</div>
+          <a
+            class="btn-maps"
+            href="https://maps.google.com/?q=Jardim+Botanico+Sao+Paulo"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Abrir no Maps
+          </a>
+        </div>
+
+        <div class="info-cards">
+          <div class="info-pill">
+            <div class="info-pill-label">Traje</div>
+            <div class="info-pill-value">Esporte Fino</div>
+          </div>
+          <div class="info-pill">
+            <div class="info-pill-label">Paleta Sugerida</div>
+            <div class="info-pill-value">Verde Oliva &amp; Branco</div>
+          </div>
+        </div>
+
+        <!-- Contagem Regressiva -->
+        <div class="countdown-wrap" aria-label="Contagem regressiva para o casamento">
+          <div class="countdown-label">Faltam</div>
+          <div class="countdown-grid">
+            <div class="countdown-item">
+              <div class="countdown-num" id="cdDays">--</div>
+              <div class="countdown-unit">Dias</div>
+            </div>
+            <div class="countdown-item">
+              <div class="countdown-num" id="cdHours">--</div>
+              <div class="countdown-unit">Horas</div>
+            </div>
+            <div class="countdown-item">
+              <div class="countdown-num" id="cdMinutes">--</div>
+              <div class="countdown-unit">Min</div>
+            </div>
+            <div class="countdown-item">
+              <div class="countdown-num" id="cdSeconds">--</div>
+              <div class="countdown-unit">Seg</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Botões Interativos Populares -->
+        <div class="invite-actions">
+          <button type="button" id="btnCalendar" class="btn-action-outline">Salvar na Agenda</button>
+          <button type="button" id="btnOpenGifts" class="btn-action-outline">Lista de Presentes</button>
+          <button type="button" id="btnMusic" class="btn-action-outline" aria-pressed="false">Música: Off</button>
+        </div>
+
+        <footer class="invite-footer">
+          <svg class="olive-bottom" viewBox="0 0 60 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M6 14H54" stroke="white" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M18 14C15 8 19 4 24 6C24 10 21 13 18 14Z" stroke="white" stroke-width="1.1"/>
+            <path d="M30 14C27 8 31 4 36 6C36 10 33 13 30 14Z" stroke="white" stroke-width="1.1"/>
+            <path d="M42 14C45 20 41 24 36 22C36 18 39 15 42 14Z" stroke="white" stroke-width="1.1"/>
+          </svg>
+          <p class="rsvp-deadline">RSVP até 20 de Março de 2027</p>
+          <a href="#rsvp" class="btn-scroll-rsvp">Confirmar Presença</a>
+        </footer>
+      </div>
+    </section>
+
+    <!-- COLUNA DIREITA: FORMULÁRIO RSVP -->
+    <section id="rsvp" class="rsvp-section" aria-label="Confirmação de Presença">
+      <div class="rsvp-card">
+        <h2 class="rsvp-title">Confirme sua Presença</h2>
+        <p class="rsvp-subtitle">Será uma alegria celebrar este momento especial com você.</p>
+
+        <form id="rsvpForm" novalidate>
+          <div class="form-group">
+            <label for="nome">Nome Completo *</label>
+            <input type="text" id="nome" name="nome" placeholder="Digite seu nome completo" required />
+          </div>
+
+          <div class="form-group">
+            <label for="telefone">Telefone / WhatsApp</label>
+            <input type="tel" id="telefone" name="telefone" placeholder="(11) 99999-9999" />
+          </div>
+
+          <div class="form-group">
+            <label>Vai comparecer? *</label>
+            <div class="radio-group">
+              <label class="radio-option">
+                <input type="radio" name="comparecer" value="Sim" checked />
+                <span>Sim, estarei presente</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="comparecer" value="Não" />
+                <span>Não poderei comparecer</span>
+              </label>
+            </div>
+          </div>
+
+          <div id="acompanhantesWrapper" class="form-group">
+            <label for="qtd_acompanhantes">Quantidade de acompanhantes</label>
+            <select id="qtd_acompanhantes" name="qtd_acompanhantes">
+              <option value="0">0 (Apenas eu)</option>
+              <option value="1">1 acompanhante</option>
+              <option value="2">2 acompanhantes</option>
+              <option value="3">3 acompanhantes</option>
+              <option value="4">4 acompanhantes</option>
+            </select>
+
+            <div id="nomesAcompanhantesContainer" class="companions-names hidden"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="observacoes">Observações / Restrição alimentar ou recado (opcional)</label>
+            <textarea id="observacoes" name="observacoes" placeholder="Deixe um recado para os noivos ou informe alguma restrição alimentar..."></textarea>
+          </div>
+
+          <button type="submit" id="btnSubmit" class="btn-submit">Enviar Confirmação</button>
+
+          <div id="feedbackBox" class="feedback hidden" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Lista de Presentes / Pix -->
+  <div id="giftsModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="giftsModalTitle">
+    <div class="modal-card">
+      <button type="button" id="btnCloseGifts" class="modal-close" aria-label="Fechar janela">&times;</button>
+      <h3 id="giftsModalTitle" class="modal-title">Lista de Presentes</h3>
+      <p class="modal-desc">Sua presença é o nosso maior presente! Mas, se desejar nos abençoar com uma lembrança, preparamos algumas cotas simbólicas:</p>
+
+      <div class="gift-list">
+        <div class="gift-item">
+          <span class="gift-name">Café da manhã na Lua de Mel</span>
+          <span class="gift-price">R$ 100</span>
+        </div>
+        <div class="gift-item">
+          <span class="gift-name">Jantar romântico a dois</span>
+          <span class="gift-price">R$ 250</span>
+        </div>
+        <div class="gift-item">
+          <span class="gift-name">Cota Passeio Especial</span>
+          <span class="gift-price">R$ 500</span>
+        </div>
+      </div>
+
+      <div class="pix-box">
+        <div style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: #5f6b54;">Chave Pix (E-mail)</div>
+        <div id="pixKeyText" class="pix-key">fernanda.gustavo2027@email.com</div>
+        <button type="button" id="btnCopyPix" class="btn-copy-pix">Copiar Chave Pix</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const form = document.getElementById("rsvpForm");
+      const radiosComparecer = document.querySelectorAll('input[name="comparecer"]');
+      const acompanhantesWrapper = document.getElementById("acompanhantesWrapper");
+      const qtdSelect = document.getElementById("qtd_acompanhantes");
+      const nomesContainer = document.getElementById("nomesAcompanhantesContainer");
+      const btnSubmit = document.getElementById("btnSubmit");
+      const feedbackBox = document.getElementById("feedbackBox");
+
+      function atualizarVisibilidadeAcompanhantes() {
+        const selecionado = document.querySelector('input[name="comparecer"]:checked');
+        const vaiComparecer = selecionado && selecionado.value === "Sim";
+
+        if (vaiComparecer) {
+          acompanhantesWrapper.classList.remove("hidden");
+        } else {
+          acompanhantesWrapper.classList.add("hidden");
+          qtdSelect.value = "0";
+          renderizarCamposAcompanhantes(0);
+        }
+      }
+
+      function renderizarCamposAcompanhantes(qtd) {
+        nomesContainer.innerHTML = "";
+        if (qtd <= 0) {
+          nomesContainer.classList.add("hidden");
+          return;
+        }
+
+        nomesContainer.classList.remove("hidden");
+        for (let i = 1; i <= qtd; i++) {
+          const input = document.createElement("input");
+          input.type = "text";
+          input.name = "nome_acompanhante_" + i;
+          input.placeholder = "Nome do(a) acompanhante " + i;
+          input.setAttribute("aria-label", "Nome do acompanhante " + i);
+          nomesContainer.appendChild(input);
+        }
+      }
+
+      function mostrarFeedback(mensagem, tipo) {
+        feedbackBox.textContent = mensagem;
+        feedbackBox.className = "feedback " + tipo;
+      }
+
+      radiosComparecer.forEach((radio) => {
+        radio.addEventListener("change", atualizarVisibilidadeAcompanhantes);
+      });
+
+      qtdSelect.addEventListener("change", function () {
+        renderizarCamposAcompanhantes(parseInt(this.value, 10) || 0);
+      });
+
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        feedbackBox.className = "feedback hidden";
+
+        const nome = document.getElementById("nome").value.trim();
+        const telefone = document.getElementById("telefone").value.trim();
+        const comparecerEl = document.querySelector('input[name="comparecer"]:checked');
+        const comparecer = comparecerEl ? comparecerEl.value : "";
+        const qtd = comparecer === "Sim" ? parseInt(qtdSelect.value, 10) || 0 : 0;
+        const observacoes = document.getElementById("observacoes").value.trim();
+
+        if (!nome) {
+          mostrarFeedback("Por favor, informe seu nome completo.", "erro");
+          document.getElementById("nome").focus();
+          return;
+        }
+
+        const nomesAcompanhantes = [];
+        if (qtd > 0) {
+          const inputs = nomesContainer.querySelectorAll("input");
+          inputs.forEach((inp) => {
+            if (inp.value.trim()) {
+              nomesAcompanhantes.push(inp.value.trim());
+            }
+          });
+        }
+
+        btnSubmit.disabled = true;
+        btnSubmit.textContent = "Enviando...";
+
+        try {
+          const resp = await fetch("/confirmar", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              nome,
+              telefone,
+              comparecer,
+              qtd_acompanhantes: qtd,
+              nomes_acompanhantes: nomesAcompanhantes,
+              observacoes,
+            }),
+          });
+
+          const data = await resp.json();
+          if (resp.ok && data.ok) {
+            mostrarFeedback(data.mensagem, "sucesso");
+            form.reset();
+            atualizarVisibilidadeAcompanhantes();
+            renderizarCamposAcompanhantes(0);
+          } else {
+            mostrarFeedback(data.mensagem || "Não foi possível enviar sua confirmação.", "erro");
+          }
+        } catch (err) {
+          mostrarFeedback("Erro de conexão ao enviar. Tente novamente em instantes.", "erro");
+        } finally {
+          btnSubmit.disabled = false;
+          btnSubmit.textContent = "Enviar Confirmação";
+        }
+      });
+
+      // Contagem Regressiva até 19/04/2027 20:00
+      const weddingDate = new Date("2027-04-19T20:00:00").getTime();
+      function updateCountdown() {
+        const now = Date.now();
+        const diff = Math.max(0, weddingDate - now);
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+
+        document.getElementById("cdDays").textContent = String(days).padStart(2, "0");
+        document.getElementById("cdHours").textContent = String(hours).padStart(2, "0");
+        document.getElementById("cdMinutes").textContent = String(mins).padStart(2, "0");
+        document.getElementById("cdSeconds").textContent = String(secs).padStart(2, "0");
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // Salvar na Agenda (.ics)
+      document.getElementById("btnCalendar").addEventListener("click", function () {
+        const icsContent = [
+          "BEGIN:VCALENDAR",
+          "VERSION:2.0",
+          "PRODID:-//Convite Casamento//Fernanda e Gustavo//PT",
+          "BEGIN:VEVENT",
+          "SUMMARY:Casamento Fernanda & Gustavo",
+          "DTSTART:20270419T200000",
+          "DTEND:20270420T020000",
+          "LOCATION:Espaço Jardim das Oliveiras - Av. das Palmeiras, 1250, São Paulo/SP",
+          "DESCRIPTION:Celebracao do casamento de Fernanda & Gustavo.",
+          "END:VEVENT",
+          "END:VCALENDAR",
+        ].join("\r\n");
+
+        const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "casamento-fernanda-gustavo.ics";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      });
+
+      // Modal Lista de Presentes / Pix
+      const giftsModal = document.getElementById("giftsModal");
+      document.getElementById("btnOpenGifts").addEventListener("click", function () {
+        giftsModal.classList.remove("hidden");
+      });
+      document.getElementById("btnCloseGifts").addEventListener("click", function () {
+        giftsModal.classList.add("hidden");
+      });
+      giftsModal.addEventListener("click", function (e) {
+        if (e.target === giftsModal) {
+          giftsModal.classList.add("hidden");
+        }
+      });
+
+      document.getElementById("btnCopyPix").addEventListener("click", async function () {
+        const pixKey = document.getElementById("pixKeyText").textContent.trim();
+        const btn = this;
+        try {
+          await navigator.clipboard.writeText(pixKey);
+          btn.textContent = "Chave Copiada!";
+          setTimeout(() => {
+            btn.textContent = "Copiar Chave Pix";
+          }, 2200);
+        } catch (err) {
+          btn.textContent = "Copie manualmente acima";
+        }
+      });
+
+      // Player de Música Ambiente Suave (Web Audio API)
+      let audioCtx = null;
+      let musicInterval = null;
+      let isPlaying = false;
+      const btnMusic = document.getElementById("btnMusic");
+      const notes = [261.63, 329.63, 392.0, 523.25, 392.0, 329.63]; // Acorde suave C major
+      let noteIdx = 0;
+
+      function playSoftNote() {
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(notes[noteIdx % notes.length], audioCtx.currentTime);
+        noteIdx++;
+
+        gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.04, audioCtx.currentTime + 0.4);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 2.2);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 2.3);
+      }
+
+      btnMusic.addEventListener("click", function () {
+        if (!isPlaying) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!audioCtx && AudioContextClass) {
+            audioCtx = new AudioContextClass();
+          }
+          if (audioCtx && audioCtx.state === "suspended") {
+            audioCtx.resume();
+          }
+          playSoftNote();
+          musicInterval = setInterval(playSoftNote, 1800);
+          isPlaying = true;
+          btnMusic.textContent = "Música: On";
+          btnMusic.setAttribute("aria-pressed", "true");
+        } else {
+          clearInterval(musicInterval);
+          isPlaying = false;
+          btnMusic.textContent = "Música: Off";
+          btnMusic.setAttribute("aria-pressed", "false");
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
