@@ -47,12 +47,177 @@
       line-height: 1.5;
     }
 
-    /* Layout Principal: Mobile-first (< 900px) */
+    body.envelope-locked {
+      overflow: hidden;
+    }
+
+    /* Overlay do Envelope */
+    #envelope-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: radial-gradient(circle at center, #f8faf5 0%, #e9efe2 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      perspective: 1200px;
+      transition: opacity 0.6s ease;
+    }
+
+    #envelope-overlay.is-hidden {
+      display: none;
+    }
+
+    .envelope-stage {
+      position: relative;
+      width: min(92vw, 480px);
+      aspect-ratio: 4 / 3;
+      transform-style: preserve-3d;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+    }
+
+    .envelope-body {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background-color: #fcfcf9;
+      background-image: url("{{ url_for('static', filename='envelope-capa.jpg') }}");
+      background-size: cover;
+      background-position: center;
+      border-radius: 10px;
+      border: 1px solid rgba(79, 93, 66, 0.25);
+      box-shadow: 0 22px 55px rgba(42, 49, 35, 0.22);
+      overflow: hidden;
+    }
+
+    /* Aba superior do envelope para animação 3D (transparente para não cobrir a arte) */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 54%;
+      background: transparent;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transform: rotateX(0deg);
+      transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Área clicável transparente exatamente sobre o selo da imagem */
+    .wax-seal-btn {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      box-shadow: none;
+      cursor: pointer;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.45s ease, opacity 0.45s ease;
+    }
+
+    .wax-seal-btn:focus-visible {
+      outline: 3px solid var(--oliva);
+      outline-offset: 4px;
+    }
+
+    .wax-seal-btn svg {
+      display: none;
+    }
+
+    @keyframes sealPulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-50%, -50%) scale(1.07); }
+    }
+
+    .envelope-hint {
+      margin-top: 22px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-style: italic;
+      color: var(--oliva-escuro);
+      letter-spacing: 0.04em;
+      transition: opacity 0.3s ease;
+    }
+
+    /* Estados da animação de abertura */
+    #envelope-overlay.opening .wax-seal-btn {
+      animation: none;
+      transform: translate(-50%, -50%) scale(1.35) rotate(14deg);
+      opacity: 0;
+    }
+
+    #envelope-overlay.opening .envelope-hint {
+      opacity: 0;
+    }
+
+    #envelope-overlay.opening .envelope-flap {
+      transform: rotateX(-165deg);
+    }
+
+    #envelope-overlay.zoom-out .envelope-stage {
+      transform: scale(2.4);
+      opacity: 0;
+    }
+
+    #envelope-overlay.zoom-out {
+      opacity: 0;
+    }
+
+    /* Conteúdo principal oculto antes da abertura */
     .page-wrapper {
       display: grid;
       grid-template-columns: 1fr;
       width: 100%;
       min-height: 100vh;
+      opacity: 0;
+      transform: scale(0.96);
+      pointer-events: none;
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .page-wrapper.is-visible {
+      opacity: 1;
+      transform: scale(1);
+      pointer-events: auto;
+    }
+
+    .btn-replay-envelope {
+      margin-top: 10px;
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.72);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .btn-replay-envelope:hover {
+      color: var(--branco);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .wax-seal-btn,
+      .envelope-flap,
+      .envelope-stage,
+      .page-wrapper,
+      #envelope-overlay {
+        animation: none !important;
+        transition: none !important;
+      }
     }
 
     /* Cartão do Convite (Esquerda no Desktop / Tela Cheia no Mobile) */
@@ -658,8 +823,31 @@
     }
   </style>
 </head>
-<body>
-  <main class="page-wrapper">
+<body class="envelope-locked">
+  <!-- TELA DE ABERTURA COM ENVELOPE E SELO DE CERA -->
+  <div id="envelope-overlay" aria-label="Capa do convite de casamento">
+    <div class="envelope-stage">
+      <div class="envelope-body">
+        <div class="envelope-flap" aria-hidden="true"></div>
+        <button
+          type="button"
+          id="waxSealBtn"
+          class="wax-seal-btn"
+          aria-label="Toque no selo para abrir o convite"
+        >
+          <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M16 44C22 30 31 21 44 14" stroke="#5c420e" stroke-width="2" stroke-linecap="round"/>
+            <path d="M23 32C18 29 17 24 20 20C24 22 25 27 23 32Z" fill="#5c420e"/>
+            <path d="M32 24C28 19 30 14 35 13C37 17 36 21 32 24Z" fill="#5c420e"/>
+            <path d="M28 34C33 36 38 34 40 29C36 27 31 29 28 34Z" fill="#5c420e"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <p class="envelope-hint">Toque no selo para abrir</p>
+  </div>
+
+  <main id="mainPage" class="page-wrapper">
     <!-- COLUNA ESQUERDA: CARTÃO DO CONVITE -->
     <section class="invite-section" aria-label="Convite de Casamento">
       <div class="invite-card">
@@ -762,6 +950,7 @@
           </svg>
           <p class="rsvp-deadline">RSVP até 20 de Março de 2027</p>
           <a href="#rsvp" class="btn-scroll-rsvp">Confirmar Presença</a>
+          <button type="button" id="btnReplayEnvelope" class="btn-replay-envelope">Ver envelope novamente</button>
         </footer>
       </div>
     </section>
@@ -855,6 +1044,67 @@
 
   <script>
     (function () {
+      // Controle de abertura do envelope
+      const overlay = document.getElementById("envelope-overlay");
+      const waxSealBtn = document.getElementById("waxSealBtn");
+      const mainPage = document.getElementById("mainPage");
+      const btnReplay = document.getElementById("btnReplayEnvelope");
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let isOpening = false;
+
+      function revelarConviteImediato() {
+        overlay.classList.add("is-hidden");
+        overlay.classList.remove("opening", "zoom-out");
+        document.body.classList.remove("envelope-locked");
+        mainPage.classList.add("is-visible");
+        isOpening = false;
+      }
+
+      function abrirEnvelope() {
+        if (isOpening) return;
+        isOpening = true;
+
+        if (prefersReducedMotion) {
+          revelarConviteImediato();
+          return;
+        }
+
+        // Etapa 1 e 2: Quebra do selo + abertura da aba
+        overlay.classList.add("opening");
+
+        // Etapa 3: Zoom de imersão e entrada do convite
+        setTimeout(() => {
+          overlay.classList.add("zoom-out");
+          mainPage.classList.add("is-visible");
+        }, 700);
+
+        // Finalização: libera scroll e oculta overlay
+        setTimeout(() => {
+          overlay.classList.add("is-hidden");
+          document.body.classList.remove("envelope-locked");
+          isOpening = false;
+        }, 1500);
+      }
+
+      if (prefersReducedMotion) {
+        revelarConviteImediato();
+      } else {
+        waxSealBtn.addEventListener("click", abrirEnvelope);
+        waxSealBtn.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            abrirEnvelope();
+          }
+        });
+      }
+
+      btnReplay.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "instant" });
+        mainPage.classList.remove("is-visible");
+        overlay.classList.remove("is-hidden", "opening", "zoom-out");
+        document.body.classList.add("envelope-locked");
+      });
+
       const form = document.getElementById("rsvpForm");
       const radiosComparecer = document.querySelectorAll('input[name="comparecer"]');
       const acompanhantesWrapper = document.getElementById("acompanhantesWrapper");
