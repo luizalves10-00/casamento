@@ -210,56 +210,6 @@ export function App() {
                 }}
               />
             </div>
-
-            <motion.div
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
-              animate={coverRemoved ? { opacity: 1, y: 0 } : undefined}
-              transition={{ duration: 0.65, delay: 0.25 }}
-              style={{
-                marginTop: '-58px',
-                position: 'relative',
-                zIndex: 2,
-                padding: '0 20px 16px',
-              }}
-            >
-              <h1
-                style={{
-                  fontFamily: 'var(--font-script)',
-                  fontWeight: 400,
-                  fontSize: 'clamp(3.1rem, 13vw, 4rem)',
-                  lineHeight: 0.98,
-                  color: '#4F5D3A',
-                  display: 'inline-flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                }}
-              >
-                <span>{CONFIG.noivos.noiva}</span>
-                <span
-                  style={{
-                    fontFamily: 'var(--font-serif)',
-                    fontStyle: 'italic',
-                    fontSize: '1.25rem',
-                    color: '#5A6450',
-                    margin: '2px 0',
-                  }}
-                >
-                  &amp;
-                </span>
-                <span>{CONFIG.noivos.noivo}</span>
-              </h1>
-              <p
-                style={{
-                  fontSize: '0.74rem',
-                  letterSpacing: '0.24em',
-                  textTransform: 'uppercase',
-                  color: '#5A6450',
-                  marginTop: '12px',
-                }}
-              >
-                CONVIDAM VOCÊ
-              </p>
-            </motion.div>
           </section>
 
           {/* 2. Versículo / frase */}
@@ -329,35 +279,41 @@ export function App() {
             </RevealSection>
           )}
 
-          {/* 4. Nomes "Fernanda e Gustavo" em script com "e" desencontrado */}
+          {/* 4. Nomes "Fernanda e Gustavo" em script deslocados na diagonal como na 1ª foto */}
           <RevealSection
-            style={{ padding: '12px 20px 10px', textAlign: 'center' }}
+            style={{ padding: '14px 24px 12px', textAlign: 'center' }}
           >
             <h1
               style={{
                 fontFamily: 'var(--font-script)',
                 fontWeight: 400,
-                fontSize: 'clamp(3.1rem, 13vw, 4rem)',
-                lineHeight: 1.05,
-                color: 'var(--salvia-escuro)',
-                display: 'inline-flex',
+                fontSize: 'clamp(3.2rem, 13vw, 4.1rem)',
+                lineHeight: 1.0,
+                color: '#4F5D3A',
+                display: 'flex',
                 flexDirection: 'column',
                 alignItems: 'center',
+                maxWidth: '320px',
+                margin: '0 auto',
               }}
             >
-              <span>{CONFIG.noivos.noiva}</span>
+              <span style={{ alignSelf: 'flex-start', paddingLeft: '8px' }}>
+                {CONFIG.noivos.noiva}
+              </span>
               <span
                 style={{
                   fontFamily: 'var(--font-serif)',
                   fontStyle: 'italic',
-                  fontSize: '1.5rem',
-                  color: 'var(--texto-suave)',
-                  margin: '-6px 0 -4px',
+                  fontSize: '1.45rem',
+                  color: '#5A6450',
+                  margin: '-4px 0',
                 }}
               >
                 e
               </span>
-              <span>{CONFIG.noivos.noivo}</span>
+              <span style={{ alignSelf: 'flex-end', paddingRight: '8px' }}>
+                {CONFIG.noivos.noivo}
+              </span>
             </h1>
           </RevealSection>
 
